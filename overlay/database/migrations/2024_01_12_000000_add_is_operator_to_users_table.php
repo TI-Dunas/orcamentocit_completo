@@ -1,0 +1,25 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            // Operador: pode cadastrar (upload) e propor edições, mas não
+            // pode excluir - e as edições que propõe precisam ser aprovadas
+            // por um administrador antes de valerem.
+            $table->boolean('is_operator')->default(false)->after('is_admin');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('is_operator');
+        });
+    }
+};

@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: cit-orcamentos
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persiste os PDFs enviados, logs e cache entre reinicios do container
+      - app_storage:/var/www/html/storage
+      # Persiste o banco de dados SQLite
+      - app_database:/var/www/html/database
+
+volumes:
+  app_storage:
+  app_database:
